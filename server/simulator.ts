@@ -365,7 +365,7 @@ export class BallSimulator {
     };
     // Instant grounded commentary fallback so live ball is always readable
     ball.commentary = buildDeterministicCommentary(ball);
-    ball.commentarySource = config.llm.provider === 'none' ? 'deterministic' : 'pending';
+    ball.commentarySource = triggerAsyncAi && config.llm.provider !== 'none' ? 'pending' : 'deterministic';
 
     // Update strike & batter state BEFORE next ball
     if (outcome.isWicket) {

@@ -1,5 +1,7 @@
 # Krikbuzz Live — Real-Time Cricket Match Centre with AI
 
+**Live Demo:** https://kribuzz-puru.onrender.com
+
 A mobile-first, real-time cricket match centre built for live fan engagement: sub-second WebSocket fan-out, zero-drop sequence replay on reconnect, over-by-over predictions with automatic scoring & live leaderboard, rate-limited & AI-moderated fan chat, grounded AI commentary, grounded **"Ask the Match"** Q&A (with voice input), AI innings summaries, Redis pub/sub multi-instance scaling, and offline-capable PWA support with wicket push alerts.
 
 ---

@@ -37,7 +37,10 @@ async function callLlm(options: LlmCallOptions): Promise<string | null> {
           },
         }),
       });
-      if (!res.ok) return null;
+      if (!res.ok) {
+        console.warn(`[ai:gemini] HTTP ${res.status} for model=${config.llm.model}`);
+        return null;
+      }
       const data = (await res.json()) as {
         candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
       };
@@ -68,7 +71,10 @@ async function callLlm(options: LlmCallOptions): Promise<string | null> {
         temperature: options.temperature ?? 0.2,
       }),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn(`[ai:${config.llm.provider}] HTTP ${res.status} for model=${config.llm.model}`);
+      return null;
+    }
     const data = (await res.json()) as {
       choices?: Array<{ message?: { content?: string } }>;
     };

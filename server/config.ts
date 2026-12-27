@@ -35,7 +35,7 @@ function detectLlm(): LlmConfig {
       provider: 'gemini',
       apiKey: process.env.GEMINI_API_KEY,
       baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
-      model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+      model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
     };
   }
   if (process.env.GROQ_API_KEY) {
